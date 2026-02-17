@@ -16,5 +16,5 @@
 ## 사용 방법
 
 1. [한길체 다운로드](https://kidp.or.kr/?menuno=913&bbsno=15031&siteno=16&cates=100795&act=view&ztag=rO0ABXQAMzxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNjIyIiBza2luPSJraWRwX2JicyI%2BPC9jYWxsPg%3D%3D)
-2. `index.html`과 동일 폴더에 한길체장체를 `hangil.ttf`로 저장
+2. `index.html`과 동일 폴더에 `한길체장체`를 `hangil.ttf`로, `Hangil E-type Condensed`를 `hangil-e.ttf`로 저장
 3. `index.html` 열기

@@ -33,9 +33,9 @@
 
         position: relative;
 
-        transition: transform 0.1s ease-out; /* 부드러운 회전 */
+        transition: transform 0.1s ease-out;
         transform-style: preserve-3d;
-        overflow: hidden; /* 반짝이 광택이 밖으로 나가지 않게 함 */
+        overflow: hidden;
       }
       div.roadsign::before {
         content: "";
@@ -54,8 +54,8 @@
         );
         background-size: 200% 200%;
         background-position: var(--x, 100%) var(--y, 100%);
-        z-index: 10; /* 글자보다 위 혹은 아래 선택 */
-        pointer-events: none; /* 마우스 이벤트 방해 금지 */
+        z-index: 10;
+        pointer-events: none;
         transition: background-position 0.1s;
       }
       div.roadsign::after {
@@ -91,6 +91,7 @@
         width: 100%;
         transform: none;
         text-align-last: justify;
+        font-family: hangil;
       }
       div.roadname#rightside p:first-child {
         letter-spacing: 0.3em;
@@ -101,6 +102,7 @@
       div.roadname p:last-child {
         font-size: 0.9em;
         margin-left: 0.5em;
+        font-family: hangil-e;
       }
       div.arrow-area {
         position: relative;
@@ -166,26 +168,20 @@
         const { offsetWidth: width, offsetHeight: height } = sign;
         const { offsetX: x, offsetY: y } = e;
 
-        // 회전 각도 계산 (-15도 ~ 15도 사이)
         const rotateY = (x / width - 0.5) * 30;
         const rotateX = (y / height - 0.5) * -30;
 
-        // 표지판 회전 적용
         sign.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 
-        // 반짝이 위치 변경 (background-position 조절)
         const bgX = (x / width) * 100;
         const bgY = (y / height) * 100;
         sign.style.setProperty("--bg-x", `${bgX}%`);
         sign.style.setProperty("--bg-y", `${bgY}%`);
 
-        // 직접 backgroundPosition 수정
         sign.style.backgroundPosition = `${bgX}% ${bgY}%`;
-        // 만약 ::before를 제어하고 싶다면 아래와 같이 CSS 변수 활용 권장
         sign.style.setProperty("--x", `${bgX}%`);
       });
 
-      // 마우스가 나갈 때 원래대로 복구
       sign.addEventListener("mouseleave", () => {
         sign.style.transform = `rotateX(0deg) rotateY(0deg)`;
       });
